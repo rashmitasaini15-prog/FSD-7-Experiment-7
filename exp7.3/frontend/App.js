@@ -1,0 +1,19 @@
+import { useState } from "react";
+import Login from "./components/Login";
+import Chat from "./components/Chat";
+
+function App() {
+  const [username, setUsername] = useState("");
+
+  return (
+    <>
+      {!username ? (
+        <Login setUsername={setUsername} />
+      ) : (
+        <Chat username={username} />
+      )}
+    </>
+  );
+}
+
+export default App;
